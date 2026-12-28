@@ -70,20 +70,10 @@ SAMPLE_CASES = {
     )
 }
 
-st.markdown("**Select a sample case or describe your own:**")
-sample = st.selectbox("Sample cases:", ["Describe my own"] + list(SAMPLE_CASES.keys()))
-
-if sample != "Describe my own":
-    default_text = SAMPLE_CASES[sample]
-else:
-    default_text = ""
-
-patient_input = st.text_area(
-    "Patient presentation:",
-    value=default_text,
-    height=150,
-    placeholder="Describe the patient's symptoms, age, location, and relevant history..."
-)
+st.info("Educational examples only. The workflow sends the selected fictional case to an external model when you run it. Do not use results for patient care.")
+sample = st.selectbox("Example case", list(SAMPLE_CASES))
+patient_input = SAMPLE_CASES[sample]
+st.write(patient_input)
 
 if st.button("Run Clinical Workflow", type="primary") and patient_input:
 
